@@ -6,9 +6,9 @@ export const previewLifetime = 8 * 60 * 60;
 function credentials() {
   const password = process.env.JULIE_FLEUR_PREVIEW_PASSWORD;
   const key = process.env.JULIE_FLEUR_PREVIEW_SESSION_SECRET;
-  return password && /^[a-f0-9]{64}$/.test(password) && key && /^[a-f0-9]{64}$/.test(key) && password !== key
-    ? { password, key }
-    : undefined;
+  if (!password?.trim() || password.length < 12 || password.length > 512) return;
+  if (!key?.trim() || Buffer.byteLength(key, "utf8") < 32 || password === key) return;
+  return { password, key };
 }
 
 export function previewConfigured() {
