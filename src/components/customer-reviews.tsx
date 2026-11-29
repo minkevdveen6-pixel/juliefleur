@@ -15,16 +15,18 @@ function ReviewText({ review }: { review: Review }) {
 
 export function CustomerReviews({ compact = false }: { compact?: boolean }) {
   const [reviews, setReviews] = useState<Review[]>([]);
+  const [loadState, setLoadState] = useState<"loading" | "ready" | "error">("loading");
   const submission = useRef("");
   const [status, setStatus] = useState("");
   const [busy, setBusy] = useState(false);
   useEffect(() => {
     const controller = new AbortController();
     fetch(endpoint, { signal: controller.signal }).then(async response => {
-      if (!response.ok) return;
+      if (!response.ok) throw new Error();
       const data = await response.json();
       setReviews(data.reviews);
-    }).catch(() => {});
+      setLoadState("ready");
+    }).catch(() => { if (!controller.signal.aborted) setLoadState("error"); });
     return () => controller.abort();
   }, [compact]);
 
@@ -55,18 +57,26 @@ export function CustomerReviews({ compact = false }: { compact?: boolean }) {
   }
 
   return <>
-    {(compact ? reviews.slice(0, 3) : reviews).map(review => <ReviewText key={review.id} review={review} />)}
-    {!compact && <form className="contact-form review-form" onSubmit={submit}>
+    <div className={compact ? "review-feed review-feed-compact" : "review-feed"}>
+      {!compact && <h2>Ervaringen van klanten</h2>}
+      {(compact ? reviews.slice(0, 3) : reviews).map(review => <ReviewText key={review.id} review={review} />)}
+      {!compact && reviews.length === 0 && <p role="status">{loadState === "loading" ? "Reviews worden geladen…" : loadState === "error" ? "Reviews zijn tijdelijk niet beschikbaar." : "Er zijn nog geen reviews gepubliceerd."}</p>}
+    </div>
+    {!compact && <form id="review-schrijven" className="contact-form review-form" onSubmit={submit}>
+      <h2>Schrijf een review</h2>
+      <div className="review-fields">
       <div className="contact-field"><label htmlFor="review-name">Naam voor publicatie</label><input id="review-name" name="name" minLength={2} maxLength={70} required /></div>
       <div className="contact-field"><label htmlFor="review-email">E-mailadres</label><input id="review-email" name="email" type="email" autoComplete="email" maxLength={254} aria-describedby="review-email-help" required /><small id="review-email-help">Je e-mailadres wordt nooit gepubliceerd.</small></div>
+      </div>
       <fieldset className="review-rating"><legend>Beoordeling</legend><div className="review-rating-options">
         {[1, 2, 3, 4, 5].map(n => <label key={n}><input name="rating" type="radio" value={n} required aria-label={`${n} ${n === 1 ? "ster" : "sterren"}`} /><span aria-hidden="true">★</span></label>)}
       </div></fieldset>
       <div className="contact-field"><label htmlFor="review-text">Je review</label><textarea id="review-text" name="text" minLength={10} maxLength={1200} rows={5} required /></div>
       <div hidden><label htmlFor="review-website">Website</label><input id="review-website" name="website" tabIndex={-1} autoComplete="off" /></div>
-      <label><input type="checkbox" name="consent" required /> Fleur mag mijn review na beoordeling met deze naam publiceren.</label>
+      <label className="review-consent"><input type="checkbox" name="consent" required /> Fleur mag mijn review na beoordeling met deze naam publiceren.</label>
+      <p className="review-policy">Positieve en kritische ervaringen zijn welkom. Fleur laat spam, persoonsgegevens en beledigende inhoud buiten de website.</p>
       <button className="button" disabled={busy}>Review versturen</button>
-      <p role="status">{status}</p>
+      {status && <p className="review-status" role="status">{status}</p>}
     </form>}
   </>;
 }

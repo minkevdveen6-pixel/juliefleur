@@ -402,3 +402,17 @@ body:has([data-ecwid-page^="CHECKOUT_"]) :is(.desktop-nav,.mobile-menu,.header-a
 .customer-review p{margin:.25rem 0;white-space:pre-line}
 .customer-review .review-stars{color:#56692c;letter-spacing:.12em}
 .customer-review footer{font-weight:500}
+
+.review-feed h2,.review-form h2{margin:0 0 .85rem}
+.review-feed .customer-review{border-top:1px solid var(--line);padding-top:.85rem}
+.review-feed-compact:empty{display:none}
+.review-feed-compact{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:1rem;margin-top:.75rem}
+.review-feed-compact .customer-review{margin-bottom:.5rem}
+.review-feed-compact .customer-review p:not(.review-stars){display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.review-form{border-top:1px solid var(--line);padding-top:1.4rem;margin-top:1.5rem}
+.review-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.review-form textarea{min-height:7rem}
+.review-consent{display:flex;align-items:baseline;gap:.55rem}
+.review-policy{font-size:.875rem}
+.review-status{background:var(--cream);padding:.75rem 1rem;margin-top:.75rem}
+@media(max-width:600px){.review-fields{grid-template-columns:1fr;gap:0}}
