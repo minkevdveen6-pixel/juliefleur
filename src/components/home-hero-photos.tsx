@@ -5,10 +5,13 @@ import styles from "@/app/home.module.css";
 
 const photos = ["bagcharm-bruin", "naamketting", "geborduurde-rugzak", "punniktas", "punnikring"];
 
-export function HomeHeroPhotos() {
+export function HomeHeroPhotos({ videoSrc }: { videoSrc?: string }) {
   const [paused, setPaused] = useState(false);
+  const [playingVideo, setPlayingVideo] = useState(false);
   return <div className={styles.heroMedia}>
     <a href="/collecties/bagcharms/" aria-label="Bekijk de bagcharms" className={styles.heroImage}>
+      {videoSrc && playingVideo ? <video className={styles.heroVideo} src={videoSrc} autoPlay muted loop playsInline
+        preload="none" poster="/images/hero/bagcharm-bruin-560.webp" onError={() => setPlayingVideo(false)} aria-hidden="true" /> :
       <div className={styles.heroSlides} data-paused={paused} aria-hidden="true">
         {photos.map((photo, index) => <img
           key={photo}
@@ -19,10 +22,13 @@ export function HomeHeroPhotos() {
           fetchPriority={index === 0 ? "high" : "low"}
           decoding="async"
         />)}
-      </div>
+      </div>}
     </a>
-    <button type="button" className={styles.heroMotion} onClick={() => setPaused(!paused)}>
+    {videoSrc && <button type="button" className={styles.heroVideoToggle} onClick={() => setPlayingVideo(!playingVideo)}>
+      {playingVideo ? "Toon foto’s" : "Speel video af"}
+    </button>}
+    {!playingVideo && <button type="button" className={styles.heroMotion} onClick={() => setPaused(!paused)}>
       {paused ? "Afspelen" : "Pauzeren"}
-    </button>
+    </button>}
   </div>;
 }
