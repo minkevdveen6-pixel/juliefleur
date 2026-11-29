@@ -66,18 +66,20 @@ export default async function reviews(req: IncomingMessage & { body?: unknown },
 
     const { submissionId, rating } = body;
     const name = typeof body.name === "string" ? body.name.trim() : "";
+    const email = typeof body.email === "string" ? body.email.trim() : "";
     const text = typeof body.body === "string" ? body.body.trim() : "";
     if (typeof submissionId !== "string" || !uuid.test(submissionId) || name.length < 2 || name.length > 70 ||
         /[\r\n\u0000]/.test(name) || text.length < 10 || text.length > 1200 || text.includes("\u0000") ||
         typeof rating !== "number" || !Number.isInteger(rating) || rating < 1 || rating > 5 ||
+        email.length > 254 || !/^[^\s@<>,;:\x22\u0000-\u001f\u007f]+@[^\s@<>,;:\x22\u0000-\u001f\u007f]+\.[^\s@<>,;:\x22\u0000-\u001f\u007f]+$/.test(email) ||
         body.consent !== true || body.website !== "") return reply(422, "Controleer je gegevens en geef toestemming voor publicatie.");
     if (!await reviewRateLimit(ip, "review", 4, 40)) return reply(429, "Je hebt te vaak een review ingestuurd. Probeer het later opnieuw.");
     const db = await reviewDb();
-    const fingerprint = digest(JSON.stringify([name, rating, text]));
+    const fingerprint = digest(JSON.stringify([name, rating, text, email]));
     const id = `review/${submissionId}`;
     const stored = await db.begin(async tx => {
-      const inserted = await tx`insert into reviews (id,fingerprint,name,rating,body,consent_version)
-        values (${submissionId},${fingerprint},${name},${rating},${text},'2026-11-29')
+      const inserted = await tx`insert into reviews (id,fingerprint,name,rating,body,email,consent_version)
+        values (${submissionId},${fingerprint},${name},${rating},${text},${email},'2026-11-29')
         on conflict (id) do nothing returning id`;
       if (!inserted.length) {
         const [earlier] = await tx<{ fingerprint: string }[]>`select fingerprint from reviews where id=${submissionId}`;
@@ -87,7 +89,7 @@ export default async function reviews(req: IncomingMessage & { body?: unknown },
       await tx`insert into review_moderation_links (token_hash,review_id,expires_at)
         values (${digest(token)},${submissionId},now()+interval '7 days')`;
       await tx`insert into mail_outbox (id,review_id,payload) values
-        (${id},${submissionId},${tx.json(moderationMail({ id: submissionId, name, rating, body: text }, token))})`;
+        (${id},${submissionId},${tx.json(moderationMail({ id: submissionId, name, rating, body: text }, token, email))})`;
       return true;
     });
     if (!stored) return reply(409, "Deze inzending werd al verwerkt.");

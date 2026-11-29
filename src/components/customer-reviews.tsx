@@ -6,8 +6,8 @@ type Review = { id: string; name: string; rating: number; body: string };
 const endpoint = "/api/reviews";
 
 function ReviewText({ review }: { review: Review }) {
-  return <blockquote>
-    <p aria-label={`${review.rating} van 5 sterren`}>{"★".repeat(review.rating)}{"☆".repeat(5 - review.rating)}</p>
+  return <blockquote className="customer-review">
+    <p className="review-stars" role="img" aria-label={`${review.rating} van 5 sterren`}>{"★".repeat(review.rating)}{"☆".repeat(5 - review.rating)}</p>
     <p>{review.body}</p>
     <footer>{review.name}</footer>
   </blockquote>;
@@ -15,7 +15,6 @@ function ReviewText({ review }: { review: Review }) {
 
 export function CustomerReviews({ compact = false }: { compact?: boolean }) {
   const [reviews, setReviews] = useState<Review[]>([]);
-  const [available, setAvailable] = useState(false);
   const submission = useRef("");
   const [status, setStatus] = useState("");
   const [busy, setBusy] = useState(false);
@@ -25,7 +24,6 @@ export function CustomerReviews({ compact = false }: { compact?: boolean }) {
       if (!response.ok) return;
       const data = await response.json();
       setReviews(data.reviews);
-      setAvailable(true);
     }).catch(() => {});
     return () => controller.abort();
   }, [compact]);
@@ -41,14 +39,14 @@ export function CustomerReviews({ compact = false }: { compact?: boolean }) {
       const response = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: fields.get("name"), body: fields.get("text"), website: fields.get("website"),
+        body: JSON.stringify({ name: fields.get("name"), email: fields.get("email"), body: fields.get("text"), website: fields.get("website"),
           rating: Number(fields.get("rating")), consent: fields.get("consent") === "on", submissionId: submission.current }),
       });
       if (response.ok) {
         form.reset();
         submission.current = "";
-        setStatus("Bedankt! Fleur leest je review voordat deze op de website kan verschijnen.");
-      } else setStatus(response.status === 429 ? "Je hebt te vaak een review ingestuurd. Probeer het later opnieuw." : "Je review kon niet worden opgeslagen. Probeer het opnieuw.");
+        setStatus("Bedankt voor je lieve woorden! Je review is ontvangen en wordt na goedkeuring zichtbaar op de website.");
+      } else setStatus(response.status === 503 ? "Reviews zijn tijdelijk niet beschikbaar. Probeer het later opnieuw." : response.status === 429 ? "Je hebt te vaak een review ingestuurd. Probeer het later opnieuw." : "Je review kon niet worden opgeslagen. Probeer het opnieuw.");
     } catch {
       setStatus("Je review kon niet worden opgeslagen. Probeer het opnieuw.");
     } finally {
@@ -58,15 +56,18 @@ export function CustomerReviews({ compact = false }: { compact?: boolean }) {
 
   return <>
     {(compact ? reviews.slice(0, 3) : reviews).map(review => <ReviewText key={review.id} review={review} />)}
-    {!compact && (available ? <form className="contact-form" onSubmit={submit}>
+    {!compact && <form className="contact-form review-form" onSubmit={submit}>
       <div className="contact-field"><label htmlFor="review-name">Naam voor publicatie</label><input id="review-name" name="name" minLength={2} maxLength={70} required /></div>
-      <div className="contact-field"><label htmlFor="review-rating">Beoordeling</label><select id="review-rating" name="rating" defaultValue="" required><option value="" disabled>Kies een beoordeling</option>{[5,4,3,2,1].map(n => <option key={n} value={n}>{"★".repeat(n)} ({n} van 5)</option>)}</select></div>
+      <div className="contact-field"><label htmlFor="review-email">E-mailadres</label><input id="review-email" name="email" type="email" autoComplete="email" maxLength={254} aria-describedby="review-email-help" required /><small id="review-email-help">Je e-mailadres wordt nooit gepubliceerd.</small></div>
+      <fieldset className="review-rating"><legend>Beoordeling</legend><div className="review-rating-options">
+        {[1, 2, 3, 4, 5].map(n => <label key={n}><input name="rating" type="radio" value={n} required aria-label={`${n} ${n === 1 ? "ster" : "sterren"}`} /><span aria-hidden="true">★</span></label>)}
+      </div></fieldset>
       <div className="contact-field"><label htmlFor="review-text">Je review</label><textarea id="review-text" name="text" minLength={10} maxLength={1200} rows={5} required /></div>
       <div hidden><label htmlFor="review-website">Website</label><input id="review-website" name="website" tabIndex={-1} autoComplete="off" /></div>
       <label><input type="checkbox" name="consent" required /> Fleur mag mijn review na beoordeling met deze naam publiceren.</label>
-      <button className="button" disabled={busy}>Verstuur review</button>
+      <button className="button" disabled={busy}>Review versturen</button>
       <p role="status">{status}</p>
-    </form> : <a className="button" href="mailto:info@juliefleur.nl?subject=Mijn%20ervaring%20met%20Julie%20Fleur">Deel je ervaring via e-mail</a>)}
+    </form>}
   </>;
 }
 
