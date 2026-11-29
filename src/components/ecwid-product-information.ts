@@ -1,10 +1,11 @@
 import styles from "./ecwid-store.module.css";
 
 const sections = [
-  ["Productspecificaties", /^(productspecificaties|materiaal|afmetingen|kleur|lengte ketting)$/i],
+  ["Productinformatie", /^productinformatie$/i],
+  ["Productspecificaties", /^(productspecificaties|specificaties|materiaal|afmetingen|kleur|lengte ketting)$/i],
   ["Personalisatie", /^(personalisatie|personaliseren|personalisatiemogelijkheden|zo stel je .+|stel .+ samen)$/i],
   ["Productie- en verwerkingstijd", /^(productie- en verwerkingstijd|verwerkingstijd|productietijd)$/i],
-  ["Levertijd & verzending", /^(levertijd & verzending|levertijd en verzending|productie en verzending|productie-? (?:&|en) levertijd|levertijd|verzending)$/i],
+  ["Levertijd & verzending", /^(levertijd & verzending|levertijd en verzending|productie en verzending|productie-? (?:&|en) levertijden?|levertijden?|verzending)$/i],
   ["Onderhoud", /^(onderhoud|onderhoudsinstructies|verzorging|verzorging sieraden)$/i],
 ] as const;
 
@@ -17,7 +18,10 @@ function hasContent(node: Node) {
 }
 
 function readHeading(node: Element) {
-  const emphasis = node.querySelector(":scope > :is(strong, b):not(:empty)");
+  const firstContent = Array.from(node.childNodes).find(child => hasContent(child));
+  const emphasis = firstContent instanceof Element && firstContent.matches("strong, b")
+    ? firstContent
+    : null;
   const lead = normalize((emphasis ?? node).textContent);
   const split = lead.indexOf(":");
   const label = (split === -1 ? lead : lead.slice(0, split)).trim();
@@ -69,7 +73,7 @@ export function arrangeProductInformation(store: HTMLElement) {
       continue;
     }
     if (heading.emphasis && heading.split === -1) {
-      copy.querySelector(":scope > :is(strong, b):not(:empty)")?.remove();
+      heading.emphasis.remove();
       if (copy.firstElementChild?.matches("br")) copy.firstElementChild.remove();
     } else if (heading.split !== -1) {
       // Inline headings can carry meaning together with their value.
