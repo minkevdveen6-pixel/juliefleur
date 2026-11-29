@@ -1,5 +1,6 @@
 "use client";
 
+import { SiteLink } from "./site-link";
 import { useState } from "react";
 import styles from "@/app/home.module.css";
 
@@ -9,7 +10,7 @@ export function HomeHeroPhotos({ videoSrc }: { videoSrc?: string }) {
   const [paused, setPaused] = useState(false);
   const [playingVideo, setPlayingVideo] = useState(false);
   return <div className={styles.heroMedia}>
-    <a href="/collecties/bagcharms/" aria-label="Bekijk de bagcharms" className={styles.heroImage}>
+    <SiteLink href="/collecties/bagcharms/" aria-label="Bekijk de bagcharms" className={styles.heroImage}>
       {videoSrc && playingVideo ? <video className={styles.heroVideo} src={videoSrc} autoPlay muted loop playsInline
         preload="none" poster="/images/hero/bagcharm-bruin-560.webp" onError={() => setPlayingVideo(false)} aria-hidden="true" /> :
       <div className={styles.heroSlides} data-paused={paused} aria-hidden="true">
@@ -23,7 +24,7 @@ export function HomeHeroPhotos({ videoSrc }: { videoSrc?: string }) {
           decoding="async"
         />)}
       </div>}
-    </a>
+    </SiteLink>
     {videoSrc && <button type="button" className={styles.heroVideoToggle} onClick={() => setPlayingVideo(!playingVideo)}>
       {playingVideo ? "Toon foto’s" : "Speel video af"}
     </button>}

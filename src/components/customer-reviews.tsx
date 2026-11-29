@@ -1,5 +1,6 @@
 "use client";
 
+import { SiteLink } from "./site-link";
 import { useEffect, useState, type FormEvent } from "react";
 
 type Review = { id: string; name: string; rating: number; text: string; approved: boolean };
@@ -65,7 +66,7 @@ export function CustomerReviews({ compact = false }: { compact?: boolean }) {
       <button className="button" disabled={busy}>Verstuur review</button>
       <p role="status">{status}</p>
     </form> : <a className="button" href="mailto:info@juliefleur.nl?subject=Mijn%20ervaring%20met%20Julie%20Fleur">Deel je ervaring via e-mail</a>)}
-    {admin && <a className="text-link" href="/reviewbeheer/">Reviews beheren</a>}
+    {admin && <SiteLink className="text-link" href="/reviewbeheer/">Reviews beheren</SiteLink>}
   </>;
 }
 
@@ -108,6 +109,6 @@ export function ReviewManagement() {
       {!review.approved && <button className="button button-small" disabled={busy} onClick={() => moderate(review, "approve")}>Goedkeuren en publiceren</button>}
       {" "}<button className="button button-small" disabled={busy} onClick={() => moderate(review, "delete")}>{review.approved ? "Verwijderen" : "Afwijzen"}</button>
     </section>)}
-    <a className="text-link" href="/preview">Privépreview</a>
+    <SiteLink className="text-link" href="/preview">Privépreview</SiteLink>
   </>;
 }
