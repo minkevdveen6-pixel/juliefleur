@@ -22,12 +22,30 @@
       "destination": "/api/preview"
     },
     {
+      "source": "/preview/",
+      "destination": "/api/preview"
+    },
+    {
       "source": "/preview/logout",
       "destination": "/api/preview?previewPath=logout"
     },
     {
       "source": "/preview/shop",
       "destination": "/api/preview?previewPath=preview/shop"
+    },
+    {
+      "source": "/preview/shop/",
+      "destination": "/api/preview?previewPath=preview/shop"
+    },
+    {
+      "source": "/:previewPath*/",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "__Host-julie-preview"
+        }
+      ],
+      "destination": "/api/preview?previewPath=:previewPath*"
     },
     {
       "source": "/:previewPath*",
