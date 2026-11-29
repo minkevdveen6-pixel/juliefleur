@@ -3,7 +3,7 @@ import styles from "./ecwid-store.module.css";
 const sections = [
   ["Productinformatie", /^productinformatie$/i],
   ["Productspecificaties", /^(productspecificaties|specificaties|materiaal|afmetingen|kleur|lengte ketting)$/i],
-  ["Personalisatie", /^(personalisatie|personaliseren|personalisatiemogelijkheden|zo stel je .+|stel .+ samen)$/i],
+  ["Personalisatie", /^(personalisatie|personaliseren|personalisatiemogelijkheden|toelichting bij opties|zo stel je .+|stel .+ samen)$/i],
   ["Productie- en verwerkingstijd", /^(productie- en verwerkingstijd|verwerkingstijd|productietijd)$/i],
   ["Levertijd & verzending", /^(levertijd & verzending|levertijd en verzending|productie en verzending|productie-? (?:&|en) levertijden?|levertijden?|verzending)$/i],
   ["Onderhoud", /^(onderhoud|onderhoudsinstructies|verzorging|verzorging sieraden)$/i],
