@@ -60,7 +60,9 @@ export function EcwidStore({ categoryId, main = false, allProducts = false }: { 
   const loaded = ready && page.type !== "LOADING";
   return <div className={`${styles.store} ${main ? styles.mainStore : ""}`} data-ecwid-status={error ? "error" : loaded ? "ready" : "loading"} data-ecwid-api={ready ? "ready" : "loading"} data-ecwid-page={page.type} data-ecwid-store={ecwid.storeId}>
     {main && !showNative && <h1>{cart || !loaded ? "Winkelmandje" : "Alle producten"}</h1>}
-    {error ? <div className={styles.error} role="alert"><h2>De winkel is even niet bereikbaar.</h2><p>Probeer het opnieuw of neem contact op met Fleur.</p><button className="button button-small" onClick={() => window.location.reload()}>Probeer opnieuw</button></div>
+    {error ? <div className={styles.error} role="alert"><h2>De winkel is even niet bereikbaar.</h2><p>{process.env.NEXT_PUBLIC_JULIE_PRIVATE_BUILD === "true"
+      ? "Zie je een onderhoudsmelding? Controleer in Ecwid of het publieke IP-adres van dit netwerk is toegevoegd onder Open blijven voor IP’s."
+      : "Probeer het opnieuw of neem contact op met Fleur."}</p><button className="button button-small" onClick={() => window.location.reload()}>Probeer opnieuw</button></div>
       : emptyCart ? <div className={styles.emptyCart}><p>Je winkelmandje is nog leeg.</p><SiteLink href="/collecties/" className="button button-small">Bekijk alle producten</SiteLink></div>
       : cartSamples ? <div className={styles.empty}><p>Een artikel in dit winkelmandje is nog niet beschikbaar.</p><SiteLink href="/collecties/" className="text-link">Bekijk alle producten</SiteLink></div>
       : !loaded ? <p className={styles.status} role="status">De winkel wordt geladen…</p>

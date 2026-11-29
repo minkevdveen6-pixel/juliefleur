@@ -306,18 +306,18 @@
     "intro": "Bij Julie Fleur wordt iedere bestelling met aandacht samengesteld en klaargemaakt voor verzending. Omdat sommige producten speciaal op aanvraag worden gemaakt, kan de tijd tot verzending per bestelling verschillen. Op deze pagina lees je hoe het bestelproces, de verzending en de bezorging verlopen.",
     "sections": [
       {
-        "title": "1. Controleer je gegevens goed",
+        "title": "1. Waar bezorg ik?",
+        "paragraphs": [
+          "We verzenden naar Nederland en België. Je ziet de actuele verzendkosten in je winkelmandje en bij het afrekenen.",
+          "Afhalen kan op afspraak zodra de bestelling klaar is: Julie Fleur, Van Someren-Downerlaan 32, 5707 KL Helmond."
+        ]
+      },
+      {
+        "title": "2. Controleer je gegevens goed",
         "paragraphs": [
           "Bij het afronden van je bestelling is het belangrijk dat je jouw naam, adres en overige gegevens zorgvuldig controleert. Ik verzend het pakket naar het adres dat je bij het bestellen hebt opgegeven.",
           "Heb je achteraf ontdekt dat er een fout in je adres staat? Neem dan zo snel mogelijk contact met mij op via info@juliefleur.nl Als het pakket nog niet is verzonden, kan ik kijken of de gegevens nog aangepast kunnen worden.",
           "Is je bestelling al onderweg? Dan kan een wijziging helaas niet altijd meer worden doorgevoerd."
-        ]
-      },
-      {
-        "title": "2. Hoe lang duurt het voordat mijn bestelling klaar is?",
-        "paragraphs": [
-          "Tijdens de verwerking maak, personaliseer en verpak ik je bestelling. De verwerkingstijd hangt af van het artikel en de voorraad.",
-          "Heb je je bestelling snel nodig? Neem vooraf contact met me op om te bespreken wat mogelijk is."
         ]
       },
       {
@@ -328,10 +328,10 @@
         ]
       },
       {
-        "title": "4. Waar bezorg ik?",
+        "title": "4. Hoe lang duurt het voordat mijn bestelling klaar is?",
         "paragraphs": [
-          "We verzenden naar Nederland en België. Je ziet de actuele verzendkosten in je winkelmandje en bij het afrekenen.",
-          "Afhalen kan op afspraak zodra de bestelling klaar is: Julie Fleur, Van Someren-Downerlaan 32, 5707 KL Helmond."
+          "Tijdens de verwerking maak, personaliseer en verpak ik je bestelling. De verwerkingstijd hangt af van het artikel en de voorraad.",
+          "Heb je je bestelling snel nodig? Neem vooraf contact met me op om te bespreken wat mogelijk is."
         ]
       },
       {
