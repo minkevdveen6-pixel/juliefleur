@@ -1,17 +1,18 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState, useSyncExternalStore } from "react";
 import { contactLimits, validateContact, type ContactErrors, type ContactFields } from "@/lib/contact-validation";
 import { Icon } from "./icons";
 
 const empty:ContactFields={name:"",email:"",subject:"",message:""};
+const subscribeToHydration = () => () => {};
+
 export function ContactForm() {
   const [fields,setFields]=useState<ContactFields>(empty);
   const [errors,setErrors]=useState<ContactErrors>({});
-  const [ready,setReady]=useState(false);
+  const ready=useSyncExternalStore(subscribeToHydration,()=>true,()=>false);
   const [status,setStatus]=useState<"idle" | "sending" | "sent" | "error" | "limited">("idle");
   const errorSummary=useRef<HTMLDivElement>(null);
-  useEffect(()=>setReady(true),[]);
 
   async function submit(event:React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
