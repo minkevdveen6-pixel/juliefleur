@@ -18,6 +18,7 @@ export function CustomerReviews({ compact = false }: { compact?: boolean }) {
   const [loadState, setLoadState] = useState<"loading" | "ready" | "error">("loading");
   const submission = useRef("");
   const [status, setStatus] = useState("");
+  const [sent, setSent] = useState(false);
   const [busy, setBusy] = useState(false);
   useEffect(() => {
     const controller = new AbortController();
@@ -37,6 +38,7 @@ export function CustomerReviews({ compact = false }: { compact?: boolean }) {
     submission.current ||= crypto.randomUUID();
     setBusy(true);
     setStatus("");
+    setSent(false);
     try {
       const response = await fetch(endpoint, {
         method: "POST",
@@ -46,6 +48,7 @@ export function CustomerReviews({ compact = false }: { compact?: boolean }) {
       });
       if (response.ok) {
         form.reset();
+        setSent(true);
         submission.current = "";
         setStatus("Bedankt voor je lieve woorden! Je review is ontvangen en wordt na goedkeuring zichtbaar op de website.");
       } else setStatus(response.status === 503 ? "Reviews zijn tijdelijk niet beschikbaar. Probeer het later opnieuw." : response.status === 429 ? "Je hebt te vaak een review ingestuurd. Probeer het later opnieuw." : "Je review kon niet worden opgeslagen. Probeer het opnieuw.");
@@ -65,7 +68,7 @@ export function CustomerReviews({ compact = false }: { compact?: boolean }) {
     {!compact && <form id="review-schrijven" className="contact-form review-form" onSubmit={submit}>
       <h2>Schrijf een review</h2>
       <div className="review-fields">
-      <div className="contact-field"><label htmlFor="review-name">Naam voor publicatie</label><input id="review-name" name="name" minLength={2} maxLength={70} required /></div>
+      <div className="contact-field"><label htmlFor="review-name">Naam voor publicatie</label><input id="review-name" name="name" autoComplete="name" minLength={2} maxLength={70} required /></div>
       <div className="contact-field"><label htmlFor="review-email">E-mailadres</label><input id="review-email" name="email" type="email" autoComplete="email" maxLength={254} aria-describedby="review-email-help" required /><small id="review-email-help">Je e-mailadres wordt nooit gepubliceerd.</small></div>
       </div>
       <fieldset className="review-rating"><legend>Beoordeling</legend><div className="review-rating-options">
@@ -75,8 +78,8 @@ export function CustomerReviews({ compact = false }: { compact?: boolean }) {
       <div hidden><label htmlFor="review-website">Website</label><input id="review-website" name="website" tabIndex={-1} autoComplete="off" /></div>
       <label className="review-consent"><input type="checkbox" name="consent" required /> Fleur mag mijn review na beoordeling met deze naam publiceren.</label>
       <p className="review-policy">Positieve en kritische ervaringen zijn welkom. Fleur laat spam, persoonsgegevens en beledigende inhoud buiten de website.</p>
-      <button className="button" disabled={busy}>Review versturen</button>
-      {status && <p className="review-status" role="status">{status}</p>}
+      <button className="button" disabled={busy}>{busy ? "Bezig met versturen…" : "Review versturen"}</button>
+      {status && <p className="review-status" data-sent={sent} role="status">{status}</p>}
     </form>}
   </>;
 }
