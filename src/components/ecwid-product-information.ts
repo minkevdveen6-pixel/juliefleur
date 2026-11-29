@@ -2,10 +2,10 @@ import styles from "./ecwid-store.module.css";
 
 const sections = [
   ["Productspecificaties", /^(productspecificaties|materiaal|afmetingen|kleur|lengte ketting)$/i],
-  ["Personalisatie", /^(personalisatie|personaliseren|zo stel je .+|stel .+ samen)$/i],
+  ["Personalisatie", /^(personalisatie|personaliseren|personalisatiemogelijkheden|zo stel je .+|stel .+ samen)$/i],
   ["Productie- en verwerkingstijd", /^(productie- en verwerkingstijd|verwerkingstijd|productietijd)$/i],
   ["Levertijd & verzending", /^(levertijd & verzending|levertijd en verzending|productie en verzending|productie-? (?:&|en) levertijd|levertijd|verzending)$/i],
-  ["Onderhoud", /^(onderhoud|onderhoudsinstructies)$/i],
+  ["Onderhoud", /^(onderhoud|onderhoudsinstructies|verzorging|verzorging sieraden)$/i],
 ] as const;
 
 type Title = (typeof sections)[number][0];
@@ -72,13 +72,9 @@ export function arrangeProductInformation(store: HTMLElement) {
       copy.querySelector(":scope > :is(strong, b):not(:empty)")?.remove();
       if (copy.firstElementChild?.matches("br")) copy.firstElementChild.remove();
     } else if (heading.split !== -1) {
-      const text = document.createTreeWalker(copy, NodeFilter.SHOW_TEXT);
-      while (text.nextNode()) {
-        const part = text.currentNode;
-        const colon = part.textContent?.indexOf(":") ?? -1;
-        part.textContent = colon < 0 ? "" : part.textContent!.slice(colon + 1).trimStart();
-        if (colon >= 0) break;
-      }
+      // Inline headings can carry meaning together with their value.
+      target.push(copy);
+      continue;
     } else {
       continue;
     }

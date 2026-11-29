@@ -1,5 +1,12 @@
 import { spawnSync } from "node:child_process";
+import { buildClosedStorefront } from "./closed-storefront.mjs";
 import { reviewEnvironment } from "./review-environment.mjs";
+
+if (process.env.VERCEL_ENV === "production" && process.env.JULIE_FLEUR_SHOP_OPEN !== "true") {
+  buildClosedStorefront();
+  console.log("Coming soon · publieke winkelroutes zijn niet geëxporteerd.");
+  process.exit(0);
+}
 
 // Alleen de vrijgegeven productiecatalogus staat open voor indexering.
 const environment=reviewEnvironment(process.env);

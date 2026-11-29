@@ -85,13 +85,13 @@
         "paragraphs": [
           "Met een beetje extra aandacht blijft jouw sieraad langer mooi. Probeer het daarom zoveel mogelijk droog te houden en vermijd direct contact met parfum, crèmes, chloor en schoonmaakmiddelen.",
           "Doe je sieraden af voordat je gaat douchen, zwemmen of sporten. Bewaar ze na gebruik op een droge plek, het liefst afzonderlijk van andere sieraden. Zo help je krassen en beschadigingen te voorkomen.",
-          "Benieuwd naar meer verzorgingstips? Neem dan een kijkje op de pagina Onderhoud van sieraden."
+          "Benieuwd naar meer verzorgingstips? Neem dan een kijkje op de pagina Verzorging sieraden."
         ]
       },
       {
         "title": "Hoe snel kan ik een reactie verwachten?",
         "paragraphs": [
-          "Bij Julie Fleur regel ik alles zelf, van het maken van de sieraden tot het beantwoorden van je vragen. Ik streef ernaar om binnen 48 uur op je bericht te reageren.",
+          "Bij Julie Fleur regel ik alles zelf, van het maken van de producten tot het beantwoorden van je vragen. Ik streef ernaar om binnen 48 uur op je bericht te reageren.",
           "Het kan natuurlijk voorkomen dat je iets langer moet wachten. Ik probeer je altijd zo snel mogelijk een antwoord te geven!"
         ]
       },
@@ -105,8 +105,8 @@
     "kind": "faq"
   },
   "onderhoud-sieraden": {
-    "title": "Onderhoud sieraden",
-    "eyebrow": "Onderhoud sieraden",
+    "title": "Verzorging sieraden",
+    "eyebrow": "Verzorging sieraden",
     "intro": "Een mooi sieraad verdient de juiste verzorging. Met een paar eenvoudige gewoontes kun je ervoor zorgen dat jouw favoriete items van Julie Fleur zo lang mogelijk hun mooie uitstraling behouden.\nOmdat sieraden dagelijks in aanraking kunnen komen met allerlei stoffen en invloeden, kan de kleur of glans na verloop van tijd veranderen. Hoe snel dit gebeurt, verschilt per sieraad, de manier waarop je het draagt en de omstandigheden waaraan het wordt blootgesteld.",
     "sections": [
       {
@@ -188,7 +188,8 @@
           "Heb je je bestelling voor een bepaalde datum nodig? Neem dan vooraf contact met me op."
         ]
       }
-    ]
+    ],
+    "collapsible": true
   },
   "retourneren-terugbetaling": {
     "title": "Retourneren & terugbetaling",
@@ -292,7 +293,7 @@
         "paragraphs": [
           "Een retour omdat je van gedachten bent veranderd, is iets anders dan een melding over een product dat niet in orde is. Voor beide situaties kun je bij mij terecht.",
           "Heb je vragen over retourneren, een terugbetaling of de kwaliteit van een product? Neem dan contact op via info@juliefleur.nl Vermeld bij voorkeur je ordernummer, zodat ik je sneller kan helpen.",
-          "Wil je weten hoe je jouw sieraden en andere producten zo lang mogelijk mooi houdt? Bekijk dan ook de pagina Onderhoud & verzorging.",
+          "Wil je weten hoe je jouw sieraden en andere producten zo lang mogelijk mooi houdt? Bekijk dan ook de pagina Verzorging sieraden.",
           "Bedankt voor je bestelling bij Julie Fleur en voor het steunen van mijn kleine onderneming."
         ]
       }
@@ -305,17 +306,18 @@
     "intro": "Bij Julie Fleur wordt iedere bestelling met aandacht samengesteld en klaargemaakt voor verzending. Omdat sommige producten speciaal op aanvraag worden gemaakt, kan de tijd tot verzending per bestelling verschillen. Op deze pagina lees je hoe het bestelproces, de verzending en de bezorging verlopen.",
     "sections": [
       {
-        "title": "1. Hoe lang duurt het voordat mijn bestelling klaar is?",
+        "title": "1. Controleer je gegevens goed",
         "paragraphs": [
-          "Tijdens de verwerking maak, personaliseer en verpak ik je bestelling. De verwerkingstijd hangt af van het artikel en de voorraad.",
-          "Heb je je bestelling snel nodig? Neem vooraf contact met me op om te bespreken wat mogelijk is."
+          "Bij het afronden van je bestelling is het belangrijk dat je jouw naam, adres en overige gegevens zorgvuldig controleert. Ik verzend het pakket naar het adres dat je bij het bestellen hebt opgegeven.",
+          "Heb je achteraf ontdekt dat er een fout in je adres staat? Neem dan zo snel mogelijk contact met mij op via info@juliefleur.nl Als het pakket nog niet is verzonden, kan ik kijken of de gegevens nog aangepast kunnen worden.",
+          "Is je bestelling al onderweg? Dan kan een wijziging helaas niet altijd meer worden doorgevoerd."
         ]
       },
       {
-        "title": "2. Waar bezorg ik?",
+        "title": "2. Hoe lang duurt het voordat mijn bestelling klaar is?",
         "paragraphs": [
-          "We verzenden naar Nederland en België. Je ziet de actuele verzendkosten in je winkelmandje en bij het afrekenen.",
-          "Afhalen kan op afspraak zodra de bestelling klaar is: Julie Fleur, Van Someren-Downerlaan 32, 5707 KL Helmond."
+          "Tijdens de verwerking maak, personaliseer en verpak ik je bestelling. De verwerkingstijd hangt af van het artikel en de voorraad.",
+          "Heb je je bestelling snel nodig? Neem vooraf contact met me op om te bespreken wat mogelijk is."
         ]
       },
       {
@@ -326,15 +328,14 @@
         ]
       },
       {
-        "title": "4. Controleer je gegevens goed",
+        "title": "4. Waar bezorg ik?",
         "paragraphs": [
-          "Bij het afronden van je bestelling is het belangrijk dat je jouw naam, adres en overige gegevens zorgvuldig controleert. Ik verzend het pakket naar het adres dat je bij het bestellen hebt opgegeven.",
-          "Heb je achteraf ontdekt dat er een fout in je adres staat? Neem dan zo snel mogelijk contact met mij op via info@juliefleur.nl Als het pakket nog niet is verzonden, kan ik kijken of de gegevens nog aangepast kunnen worden.",
-          "Is je bestelling al onderweg? Dan kan een wijziging helaas niet altijd meer worden doorgevoerd."
+          "We verzenden naar Nederland en België. Je ziet de actuele verzendkosten in je winkelmandje en bij het afrekenen.",
+          "Afhalen kan op afspraak zodra de bestelling klaar is: Julie Fleur, Van Someren-Downerlaan 32, 5707 KL Helmond."
         ]
       },
       {
-        "title": "5. Problemen met de bezorging",
+        "title": "5. Problemen met de bezorging of vertraging",
         "paragraphs": [
           "Mijn pakket is vertraagd",
           "Soms duurt de bezorging langer dan verwacht. Controleer bij een ontvangen track & trace-code eerst de meest recente verzendstatus.",
@@ -348,8 +349,11 @@
         "title": "6. Is je bestelling beschadigd aangekomen?",
         "paragraphs": [
           "Het is natuurlijk vervelend als een bestelling niet in goede staat aankomt. Neem in dat geval zo snel mogelijk contact met mij op via info@juliefleur.nl.",
-          "Vermeld je ordernummer en voeg, indien mogelijk, foto's toe waarop zowel de verpakking als de beschadiging aan het product duidelijk zichtbaar zijn.",
-          "Met deze informatie kan ik de situatie beoordelen en bekijken welke oplossing passend is."
+          "• Vermeld het probleem",
+          "• Vermeld ordernummer",
+          "• Voeg foto('s) toe van de verpakking",
+          "• Voeg foto('s) toe van het beschadigde product",
+          "Als ik alle benodigde informatie heb ontvangen zorg ik uiteraard voor een passende oplossing!"
         ]
       },
       {
@@ -394,8 +398,7 @@
         "paragraphs": [
           "Heb je een vraag over een product, wil je meer weten over een bestelling of heb je hulp nodig bij een andere kwestie? Je kunt mij bereiken via e-mail of Instagram.",
           "• E-mail: info@juliefleur.nl",
-          "• Instagram: @juliefleur.nl",
-          "Julie Fleur is een kleine onderneming waarbij persoonlijke aandacht centraal staat. Ik behandel vragen en berichten zelf en help je graag verder."
+          "• Instagram: @juliefleur.nl"
         ]
       },
       {

@@ -1,4 +1,5 @@
 import { SiteLink as Link } from "@/components/site-link";
+import { HomeHeroPhotos } from "@/components/home-hero-photos";
 import { HomeCollections } from "@/components/home-collections";
 import { pages } from "@/data/pages";
 import styles from "./home.module.css";
@@ -13,12 +14,7 @@ export default function Home() {
           <p>Gepersonaliseerde sieraden, bagcharms, punnik- &amp; borduurwerk</p>
           <Link className="button" href="#collections-heading">Ontdek de collecties</Link>
         </div>
-        <Link className={styles.heroImage} href="/collecties/bagcharms/" aria-label="Bekijk de bagcharms">
-          <picture>
-            <source type="image/webp" srcSet="/images/hero/pantertas-bagcharm-480.webp 480w, /images/hero/pantertas-bagcharm-768.webp 768w, /images/hero/pantertas-bagcharm-1200.webp 1200w" sizes="(max-width: 600px) calc(100vw - 36px), (max-width: 1100px) 50vw, 560px" />
-            <img src="/images/hero/pantertas-bagcharm-1200.webp" width="1200" height="1600" alt="Tas met panterprint en een gepersonaliseerde groen-blauwe bagcharm" fetchPriority="high" decoding="async" />
-          </picture>
-        </Link>
+        <HomeHeroPhotos />
       </div>
     </section>
 

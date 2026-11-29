@@ -106,3 +106,19 @@
   .aboutLink{font-size:14px;margin-bottom:12px}
   .practical{flex-direction:column;text-align:center;gap:12px}
 }
+
+.heroMedia{position:relative;min-width:0}
+.heroSlides{position:relative;width:100%;height:100%}
+.heroSlides img{position:absolute;inset:0;object-position:center;opacity:0;animation:heroPhoto 10s linear infinite}
+.heroSlides img:first-child{animation-delay:0s;opacity:1}
+.heroSlides img:nth-child(2){animation-delay:2s}
+.heroSlides img:nth-child(3){animation-delay:4s}
+.heroSlides img:nth-child(4){animation-delay:6s}
+.heroSlides img:nth-child(5){animation-delay:8s}
+.heroSlides[data-paused=true] img{animation-play-state:paused}
+.heroMotion{position:absolute;right:12px;bottom:12px;padding:8px 12px;border:1px solid var(--line);color:var(--wine);background:var(--cream);font:inherit;cursor:pointer}
+@keyframes heroPhoto{0%,19%{opacity:1}24%,100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){
+  .heroSlides img{animation:none}
+  .heroSlides img:not(:first-child),.heroMotion{display:none}
+}
