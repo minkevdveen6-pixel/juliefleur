@@ -1,5 +1,7 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
 
+import { hasPreviewSession } from "../server/preview-session.ts";
+
 const storeId = "145090752";
 const snapshotUrl = `https://storefront.ecwid.com/home-page/${storeId}/static-code?limit=20`;
 const imageHost = "d2j6dbq0eux0bg.cloudfront.net";
@@ -34,7 +36,8 @@ export function extractCollections(html: string) {
 export default async function collectionImages(req: IncomingMessage, res: ServerResponse) {
   res.setHeader("Content-Type", "application/json; charset=utf-8");
   res.setHeader("Cache-Control", "no-store");
-  if (process.env.VERCEL_ENV === "production" && process.env.JULIE_FLEUR_SHOP_OPEN !== "true") {
+  const closed = process.env.VERCEL_ENV === "production" && process.env.JULIE_FLEUR_SHOP_OPEN !== "true";
+  if (closed && !hasPreviewSession(req.headers.cookie)) {
     res.writeHead(404).end("{}");
     return;
   }
@@ -51,8 +54,10 @@ export default async function collectionImages(req: IncomingMessage, res: Server
     if (typeof htmlCode !== "string") throw new Error("Invalid Ecwid snapshot");
     const collections = extractCollections(htmlCode);
     if (!collections.length) throw new Error("No Ecwid categories found");
-    res.setHeader("Cache-Control", "public, max-age=0, must-revalidate");
-    res.setHeader("Vercel-CDN-Cache-Control", "public, s-maxage=120");
+    if (!closed) {
+      res.setHeader("Cache-Control", "public, max-age=0, must-revalidate");
+      res.setHeader("Vercel-CDN-Cache-Control", "public, s-maxage=120");
+    }
     res.end(JSON.stringify({ collections }));
   } catch {
     res.writeHead(502).end("{}");

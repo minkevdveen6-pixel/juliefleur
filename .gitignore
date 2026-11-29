@@ -28,3 +28,5 @@ __pycache__/
 *.pfx
 *.log
 credentials*.json
+
+private-preview-files/

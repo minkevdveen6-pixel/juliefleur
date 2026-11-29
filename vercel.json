@@ -10,5 +10,34 @@
       "codex/*": true,
       "*": false
     }
-  }
+  },
+  "functions": {
+    "api/preview.ts": {
+      "includeFiles": "private-preview-files/**"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/preview",
+      "destination": "/api/preview"
+    },
+    {
+      "source": "/preview/logout",
+      "destination": "/api/preview?previewPath=logout"
+    },
+    {
+      "source": "/preview/shop",
+      "destination": "/api/preview?previewPath=preview/shop"
+    },
+    {
+      "source": "/:previewPath*",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "__Host-julie-preview"
+        }
+      ],
+      "destination": "/api/preview?previewPath=:previewPath*"
+    }
+  ]
 }
