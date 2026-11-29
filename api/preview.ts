@@ -59,7 +59,7 @@ const types: Record<string, string> = {
 
 function assetPath(path: string) {
   if (path === "preview/shop" || path === "preview/shop/") return "index.html";
-  if (!/^(?:[a-zA-Z0-9_-][a-zA-Z0-9_.-]*\/)*[a-zA-Z0-9_-][a-zA-Z0-9_.-]*\/?$/.test(path)) return;
+  if (!/^(?:[a-zA-Z0-9_-][a-zA-Z0-9_.$-]*\/)*[a-zA-Z0-9_-][a-zA-Z0-9_.$-]*\/?$/.test(path)) return;
   if (path.endsWith("/")) return `${path}index.html`;
   return extname(path) ? path : `${path}/index.html`;
 }
