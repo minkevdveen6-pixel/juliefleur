@@ -395,7 +395,7 @@ body:has([data-ecwid-page^="CHECKOUT_"]) :is(.desktop-nav,.mobile-menu,.header-a
 .review-rating-options{display:flex;gap:.3rem}
 .review-rating-options label{display:grid;place-items:center;position:relative;min-height:44px;min-width:44px;cursor:pointer}
 .review-rating-options input{position:absolute;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}
-.review-rating-options span{font-size:1.65rem;color:var(--wine);opacity:.52;line-height:1}
+.review-rating-options span{pointer-events:none;font-size:1.65rem;color:var(--wine);opacity:.52;line-height:1}
 .review-rating-options label:has(input:checked) span,.review-rating-options label:has(~ label input:checked) span,.review-rating-options label:hover span{opacity:1}
 .review-rating-options label:has(input:focus-visible){outline:2px solid currentColor;outline-offset:2px}
 .customer-review{margin:0 0 1.5rem;overflow-wrap:anywhere}
