@@ -34,6 +34,10 @@ export function extractCollections(html: string) {
 export default async function collectionImages(req: IncomingMessage, res: ServerResponse) {
   res.setHeader("Content-Type", "application/json; charset=utf-8");
   res.setHeader("Cache-Control", "no-store");
+  if (process.env.VERCEL_ENV === "production" && process.env.JULIE_FLEUR_SHOP_OPEN !== "true") {
+    res.writeHead(404).end("{}");
+    return;
+  }
   if (req.method !== "GET") {
     res.setHeader("Allow", "GET");
     res.writeHead(405).end("{}");
