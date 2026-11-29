@@ -18,6 +18,18 @@
   },
   "rewrites": [
     {
+      "source": "/review-beoordelen",
+      "destination": "/api/review-beoordelen"
+    },
+    {
+      "source": "/review-beoordelen/",
+      "destination": "/api/review-beoordelen"
+    },
+    {
+      "source": "/api/review-wachtrij",
+      "destination": "/api/reviews?actie=wachtrij"
+    },
+    {
       "source": "/preview",
       "destination": "/api/preview"
     },
@@ -56,6 +68,12 @@
         }
       ],
       "destination": "/api/preview?previewPath=:previewPath*"
+    }
+  ],
+  "crons": [
+    {
+      "path": "/api/review-wachtrij",
+      "schedule": "*/5 * * * *"
     }
   ]
 }
