@@ -35,6 +35,7 @@ export function EcwidProvider({ children }: { children: React.ReactNode }) {
   const [page, setPage] = useState<EcwidPage>({ type: "LOADING" });
   const [cart, setCart] = useState<{ quantity: number | null; containsSamples: boolean }>({ quantity: null, containsSamples: false });
   const started = useRef(false);
+  const scriptReady = useRef(false);
   const apiResolved = useRef(false);
   const cleanup = useRef<() => void>(() => {});
   useEffect(() => {
@@ -68,6 +69,8 @@ export function EcwidProvider({ children }: { children: React.ReactNode }) {
   }, [page.type]);
   const initialize = useCallback(() => {
     if (started.current) return;
+    const browser = document.querySelector<HTMLElement>("[data-julie-ecwid-browser]");
+    if (process.env.NEXT_PUBLIC_JULIE_PRIVATE_BUILD === "true" && !browser) return;
     const api = window.Ecwid;
     if (!api) { setError(true); return; }
     started.current = true;
@@ -76,7 +79,6 @@ export function EcwidProvider({ children }: { children: React.ReactNode }) {
       if (String(api.getOwnerId()) !== ecwid.storeId) { setError(true); return; }
       apiResolved.current = true;
       setReady(true);
-      api.Cart.get(onCart);
       api.setStorefrontBaseUrl?.(`${window.location.origin}/winkel/`);
       api.refreshConfig?.();
       const requestedProduct = new URLSearchParams(window.location.search).get("product");
@@ -85,6 +87,7 @@ export function EcwidProvider({ children }: { children: React.ReactNode }) {
       } else if (browser?.dataset.categoryId) {
         api.openPage("category", { id: Number(browser.dataset.categoryId) });
       }
+      api.Cart.get(onCart);
     };
     const onSwitch = (next: EcwidPage) => {
       if (isSampleProduct(next.productId)) { setPage({ type: "BLOCKED" }); return false; }
@@ -111,7 +114,6 @@ export function EcwidProvider({ children }: { children: React.ReactNode }) {
       api.OnAPILoaded.remove(onApi); api.OnPageSwitch.remove(onSwitch);
       api.OnPageLoaded.remove(onPage); api.OnCartChanged.remove(onCart);
     };
-    const browser = document.querySelector<HTMLElement>("[data-julie-ecwid-browser]");
     const tokens = getComputedStyle(document.documentElement);
     window.ec = window.ec || {};
     window.ec.config = { ...window.ec.config,
@@ -155,10 +157,19 @@ export function EcwidProvider({ children }: { children: React.ReactNode }) {
   }, []);
   useEffect(() => {
     if (!ecwid.enabled) return;
-    const timeout = setTimeout(() => setError(current => current || !apiResolved.current), 30000);
-    return () => { clearTimeout(timeout); cleanup.current(); };
-  }, []);
+    const timeout = setTimeout(() => {
+      if (document.querySelector("[data-julie-ecwid-browser]") && !apiResolved.current) setError(true);
+    }, 12000);
+    const observer = process.env.NEXT_PUBLIC_JULIE_PRIVATE_BUILD === "true"
+      ? new MutationObserver(() => {
+        if (scriptReady.current && !started.current) initialize();
+        if (started.current) observer?.disconnect();
+      })
+      : undefined;
+    observer?.observe(document.body, { childList: true, subtree: true });
+    return () => { clearTimeout(timeout); observer?.disconnect(); cleanup.current(); };
+  }, [initialize]);
   return <Context.Provider value={{ ready, error, page, ...cart }}>{children}{ecwid.enabled &&
-    <Script id="ecwid-storefront" src={`https://app.ecwid.com/script.js?${ecwid.storeId}&data_platform=code`} strategy="afterInteractive" onReady={initialize} onError={() => setError(true)} data-cfasync="false" />
+    <Script id="ecwid-storefront" src={`https://app.ecwid.com/script.js?${ecwid.storeId}&data_platform=code`} strategy="afterInteractive" onReady={() => { scriptReady.current = true; initialize(); }} onError={() => setError(true)} data-cfasync="false" />
   }</Context.Provider>;
 }

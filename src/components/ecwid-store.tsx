@@ -6,10 +6,20 @@ import { useEcwid } from "./ecwid-provider";
 import { observeCheckoutSummary } from "./ecwid-checkout-summary";
 import { observeProductGallery } from "./ecwid-gallery";
 import { observeOptionHelp } from "./ecwid-option-help";
+import { PrivateStore } from "./private-catalog";
 import { SiteLink } from "./site-link";
 import styles from "./ecwid-store.module.css";
 
-export function EcwidStore({ categoryId, main = false, allProducts = false }: { categoryId?: number; main?: boolean; allProducts?: boolean }) {
+type StoreProps = { categoryId?: number; main?: boolean; allProducts?: boolean };
+
+export function EcwidStore(props: StoreProps) {
+  const native = <NativeEcwidStore {...props} />;
+  return process.env.NEXT_PUBLIC_JULIE_PRIVATE_BUILD === "true"
+    ? <PrivateStore categoryId={props.categoryId} main={props.main} native={native} />
+    : native;
+}
+
+function NativeEcwidStore({ categoryId, main = false, allProducts = false }: StoreProps) {
   const { ready, error: apiError, page, quantity, containsSamples } = useEcwid();
   const [timedOut, setTimedOut] = useState(false);
   const [emptyCollection, setEmptyCollection] = useState(false);
@@ -32,7 +42,7 @@ export function EcwidStore({ categoryId, main = false, allProducts = false }: { 
   }, [page.type, page.productId]);
   useEffect(() => {
     if (!ecwid.enabled || page.type !== "LOADING") return;
-    const timeout = setTimeout(() => setTimedOut(true), 30000);
+    const timeout = setTimeout(() => setTimedOut(true), 12000);
     return () => clearTimeout(timeout);
   }, [page.type]);
   useEffect(() => {
@@ -47,7 +57,6 @@ export function EcwidStore({ categoryId, main = false, allProducts = false }: { 
   const error = apiError || (timedOut && page.type === "LOADING");
   if (!ecwid.enabled) return null;
   const cart = page.type === "CART";
-  const checkout = cart || page.type.startsWith("CHECKOUT_");
   const emptyCart = cart && quantity === 0;
   const cartSamples = containsSamples && (cart || page.type.startsWith("CHECKOUT_"));
   const wrongCategory = !!categoryId && (page.type !== "CATEGORY" || page.categoryId !== categoryId);

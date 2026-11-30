@@ -108,6 +108,8 @@ export default async function preview(req: Request, res: ServerResponse) {
     return res.writeHead(path === "preview/shop" || path === "preview/shop/" ? 302 : 404,
       path === "preview/shop" || path === "preview/shop/" ? { Location: "/" } : {}).end();
   }
+  const productId = path.match(/^[^/]+-p([1-9]\d{0,11})\/?$/)?.[1];
+  if (productId) return res.writeHead(302, { Location: `/winkel/?product=${productId}` }).end();
   const asset = assetPath(path);
   const contentType = asset && types[extname(asset)];
   if (!asset || !contentType) return res.writeHead(404).end();
